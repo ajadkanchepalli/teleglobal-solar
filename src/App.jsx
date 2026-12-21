@@ -726,7 +726,11 @@ export default function App() {
           {/* Brand Logo */}
           <a href="#home" className="flex items-center gap-2.5 group flex-shrink-0">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0284C7] flex items-center justify-center shadow-lg shadow-[#0284C7]/25 group-hover:scale-105 transition-transform">
-              <Sun className="w-5 h-5 text-white" />
+              <img
+                src={`${import.meta.env.BASE_URL}tgne.png`}
+                alt="TGNE Logo"
+                className="h-10 w-auto object-contain rounded-lg"
+               />
             </div>
             <div className="leading-tight">
               <span
