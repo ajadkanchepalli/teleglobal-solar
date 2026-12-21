@@ -108,9 +108,9 @@ const CONTACT_INFO = {
   shortName: 'TGNE',
   domain: 'tgne.in',
   email: 'sugeeshkumar@tgne.in',
-  phonePrimary: '+91 99949 73211',
-  phoneSecondary: '+91 95000 73302',
-  whatsappNumber: '919994973211',
+  phonePrimary: '+91 95000 73302',
+  phoneSecondary: '+91 99949 73211',
+  whatsappNumber: '919500073302',
   address: 'No. 2, Thirumalai Nagar 4th Street, Madambakkam, Chennai – 600126, Tamil Nadu, India',
   mapEmbedUrl:
     'https://www.google.com/maps?q=Madambakkam,+Chennai,+Tamil+Nadu+600126&output=embed',
@@ -1742,7 +1742,7 @@ export default function App() {
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 99949 73211"
+                      placeholder="+91 95000 73302"
                       className="w-full min-h-[44px] px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-none text-sm"
                     />
                   </div>
