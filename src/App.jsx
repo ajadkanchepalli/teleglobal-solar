@@ -722,15 +722,14 @@ export default function App() {
             : 'bg-gradient-to-b from-[#0A1F44]/90 to-transparent py-4 sm:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <a href="#home" className="flex items-center gap-2.5 group flex-shrink-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0284C7] flex items-center justify-center shadow-lg shadow-[#0284C7]/25 group-hover:scale-105 transition-transform">
-              <img
-                src={`${import.meta.env.BASE_URL}tgne.png`}
-                alt="TGNE Logo"
-                className="h-10 w-auto object-contain rounded-lg"
-               />
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+    <a href="#home" className="flex items-center gap-3 shrink-0">
+      <div className="bg-white p-1.5 rounded-xl shadow-sm shrink-0 flex items-center justify-center">
+  <img
+    src={`${import.meta.env.BASE_URL}tgne.png`}
+    alt="TGNE Logo"
+    className="h-10 sm:h-11 w-auto object-contain"
+  />
             </div>
             <div className="leading-tight">
               <span
