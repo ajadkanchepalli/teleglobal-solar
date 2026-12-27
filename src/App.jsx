@@ -835,8 +835,9 @@ export default function App() {
           {/* Subtle #0A1F44 gradient only where the text sits */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/55 to-transparent" />
           {/* Extra gentle top & mobile gradient so navbar and mobile text stay readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/60 via-transparent to-[#0A1F44]/75 sm:to-[#0A1F44]/40" />
-        </div>
+         {/* Hero Foreground Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="max-w-2xl">
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
               Powering Progress.
