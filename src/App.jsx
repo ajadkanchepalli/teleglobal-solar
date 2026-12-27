@@ -897,6 +897,7 @@ export default function App() {
               </div>
             </div>
           </RevealOnScroll>
+          </div>
         </div>
       </section>
 
