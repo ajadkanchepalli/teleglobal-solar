@@ -726,7 +726,7 @@ export default function App() {
               <img
                 src={`${import.meta.env.BASE_URL}tgne.png`}
                 alt="TGNE Logo"
-                className="h-9 sm:h-10 w-auto object-contain"
+                className="h-10 w-auto object-contain rounded-lg"
               />
             </div>
           </a>
