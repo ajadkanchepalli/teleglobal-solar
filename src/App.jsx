@@ -832,10 +832,8 @@ export default function App() {
             alt="TGNE Solar Energy Installation"
             className="w-full h-full object-cover object-[70%_20%] sm:object-[65%_center] md:object-center animate-ken-burns"
           />
-          {/* Subtle #0A1F44 gradient only where the text sits */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/60 via-[#0A1F44]/30 to-transparent" />
-          {/* Extra gentle top & mobile gradient so navbar and mobile text stay readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/40 via-transparent to-[#0A1F44]/55 sm:to-[#0A1F44]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/45 via-[#0A1F44]/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/25 via-transparent to-[#0A1F44]/30 sm:to-transparent" />
         </div>
 
         {/* Hero Foreground Content */}
