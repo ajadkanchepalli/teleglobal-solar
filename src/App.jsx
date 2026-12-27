@@ -118,12 +118,9 @@ const CONTACT_INFO = {
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Solar Solutions', href: '#solutions' },
-  { label: 'Products & Brands', href: '#brands' },
+  { label: 'Brands', href: '#brands' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Large-Scale Projects', href: '#large-scale' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'About Us', href: '#about' },
   { label: 'Contact Us', href: '#contact' },
 ];
 
@@ -723,14 +720,16 @@ export default function App() {
         }`}
       >
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-    <a href="#home" className="flex items-center gap-3 shrink-0">
-      <div className="bg-white p-1.5 rounded-xl shadow-sm shrink-0 flex items-center justify-center">
-  <img
-    src={`${import.meta.env.BASE_URL}tgne.png`}
-    alt="TGNE Logo"
-    className="h-10 sm:h-11 w-auto object-contain"
-  />
-            </div>
+   {/* Logo Only */}
+<a href="#home" className="flex items-center shrink-0">
+  <div className="bg-white p-1.5 rounded-xl shadow-sm flex items-center justify-center">
+    <img
+      src={`${import.meta.env.BASE_URL}tgne.png`}
+      alt="TGNE Logo"
+      className="h-10 sm:h-11 w-auto object-contain"
+    />
+  </div>
+</a>
             <div className="leading-tight">
               <span
                 className={`block font-display font-extrabold text-base sm:text-lg tracking-tight ${
