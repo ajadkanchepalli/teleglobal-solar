@@ -732,13 +732,13 @@ export default function App() {
           </a>
 
           {/* Center: Cleanly Centered Desktop Navigation */}
-          <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 flex-1">
+          <nav className="hidden lg:flex items-center justify-center gap-9 xl:gap-11 flex-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 className={`text-sm font-medium whitespace-nowrap transition-colors hover:text-[#0284C7] ${
-                  scrolled ? 'text-slate-700' : 'text-white/90'
+                  scrolled ? 'text-slate-1000' : 'text-white/90'
                 }`}
               >
                 {link.label}
