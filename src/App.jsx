@@ -715,21 +715,21 @@ export default function App() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm py-3'
-            : 'bg-gradient-to-b from-[#0A1F44]/90 to-transparent py-4 sm:py-5'
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
+            : 'bg-gradient-to-b from-[#0A1F44]/90 to-transparent'
         }`}
       >
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-   {/* Logo Only */}
-<a href="#home" className="flex items-center shrink-0">
-  <div className="bg-white p-1.5 rounded-xl shadow-sm flex items-center justify-center">
-    <img
-      src={`${import.meta.env.BASE_URL}tgne.png`}
-      alt="TGNE Logo"
-      className="h-10 sm:h-11 w-auto object-contain"
-    />
-  </div>
-</a>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+          {/* Logo Only */}
+          <a href="#home" className="flex items-center shrink-0">
+            <div className="bg-white p-1.5 rounded-xl shadow-sm flex items-center justify-center">
+              <img
+                src={`${import.meta.env.BASE_URL}tgne.png`}
+                alt="TGNE Logo"
+                className="h-10 sm:h-11 w-auto object-contain"
+              />
+            </div>
+          </a>
             <div className="leading-tight">
               <span
                 className={`block font-display font-extrabold text-base sm:text-lg tracking-tight ${
