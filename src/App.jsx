@@ -825,17 +825,15 @@ export default function App() {
         id="home"
         className="relative min-h-screen flex items-center overflow-hidden bg-[#0A1F44] pt-20 pb-16 sm:pt-24 sm:pb-20"
       >
-        {/* Your Own Background Image (No Gradient Overlay) */}
+        {/* Background Image (Mobile-Friendly Focal Point + Subtle #0A1F44 Gradient) */}
         <div className="absolute inset-0 z-0">
           <img
             src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
             alt="TGNE Solar Energy Installation"
             className="w-full h-full object-cover object-[70%_20%] sm:object-[65%_center] md:object-center animate-ken-burns"
           />
-        </div>
-
-        {/* Hero Content */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/55 to-transparent" />
+          {/* Subtle #0A1F44 gradient only where the text sits */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/55 to-transparent" />
           {/* Extra gentle top & mobile gradient so navbar and mobile text stay readable */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/60 via-transparent to-[#0A1F44]/75 sm:to-[#0A1F44]/40" />
         </div>
