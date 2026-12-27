@@ -823,17 +823,17 @@ export default function App() {
       {/* 1. FULL-SCREEN CINEMATIC HERO BANNER                               */}
       {/* ================================================================== */}
      <section
-        id="home"
-        className="relative min-h-screen flex items-center overflow-hidden bg-[#0A1F44] pt-20 pb-16 sm:pt-24 sm:pb-20"
-      >
-        {/* Background Image (Mobile-Friendly Focal Point + Subtle #0A1F44 Gradient) */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
-            alt="TGNE Solar Energy Installation"
-            className="w-full h-full object-cover object-center animate-ken-burns"
-            />
-        </div>
+  id="home"
+  className="relative min-h-screen w-full flex items-center overflow-hidden"
+>
+  {/* Clean, Properly Fitted Hero Background (No Duplicate, No Excessive Zoom) */}
+  <div className="absolute inset-0 z-0">
+    <img
+      src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
+      alt="TGNE Solar Energy Installation"
+      className="w-full h-full object-cover object-top"
+    />
+  </div>
 
         {/* Hero Foreground Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
