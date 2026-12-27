@@ -712,11 +712,11 @@ export default function App() {
       {/* ================================================================== */}
       {/* STICKY MINIMAL HEADER                                              */}
       {/* ================================================================== */}
-     <header
+    <header
   className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
     scrolled
       ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
-      : 'bg-gradient-to-b from-[#0A1F44]/90 to-transparent'
+      : 'bg-transparent'
   }`}
 >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
@@ -823,15 +823,16 @@ export default function App() {
         className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center bg-[#0A1F44] overflow-hidden"
       >
         {/* Background Photo with Ken Burns Zoom */}
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2200&q=85"
-            alt="Teleglobal Network Enterprises utility and rooftop solar arrays"
-            className="w-full h-full object-cover object-center animate-ken-burns opacity-65"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/95 via-[#0A1F44]/80 to-[#0A1F44]/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F44] via-transparent to-transparent" />
-        </div>
+        {/* Background Image (No Gradient) */}
+<div className="absolute inset-0">
+  <img
+    src="https://i.pinimg.com/1200x/41/e9/e3/41e9e3b4b74436b8c005b1edf0488ec4.jpg"
+    alt="Modern solar panels array under clear sky"
+    className="w-full h-full object-cover object-center"
+  />
+  {/* Simple flat dark tint for text readability — NO gradient */}
+  <div className="absolute inset-0 bg-black/50" />
+</div>
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 w-full">
