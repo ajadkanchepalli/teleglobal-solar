@@ -723,11 +723,12 @@ export default function App() {
           {/* Left: Logo Only (balanced height) */}
           <a href="#home" className="flex items-center shrink-0">
             <div className="bg-white px-2.5 py-1 rounded-lg shadow-sm flex items-center justify-center">
+              {/* Custom Background Image (No Gradient) */}
               <img
-                src={`${import.meta.env.BASE_URL}tgne.png`}
-                alt="TGNE Logo"
-                className="h-10 w-auto object-contain rounded-lg"
-              />
+                src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
+                alt="Teleglobal Network Enterprises Solar Project"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+        />
             </div>
           </a>
 
