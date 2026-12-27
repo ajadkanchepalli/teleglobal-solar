@@ -833,9 +833,9 @@ export default function App() {
             className="w-full h-full object-cover object-[70%_20%] sm:object-[65%_center] md:object-center animate-ken-burns"
           />
           {/* Subtle #0A1F44 gradient only where the text sits */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/60 via-[#0A1F44]/30 to-transparent" />
           {/* Extra gentle top & mobile gradient so navbar and mobile text stay readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/60 via-transparent to-[#0A1F44]/75 sm:to-[#0A1F44]/40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/40 via-transparent to-[#0A1F44]/55 sm:to-[#0A1F44]/20" />
         </div>
 
         {/* Hero Foreground Content */}
