@@ -712,7 +712,7 @@ export default function App() {
       {/* ================================================================== */}
       {/* STICKY MINIMAL HEADER                                              */}
       {/* ================================================================== */}
-      <header
+     <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
@@ -730,23 +730,7 @@ export default function App() {
               />
             </div>
           </a>
-            <div className="leading-tight">
-              <span
-                className={`block font-display font-extrabold text-base sm:text-lg tracking-tight ${
-                  scrolled ? 'text-[#0A1F44]' : 'text-white'
-                }`}
-              >
-                TGNE
-              </span>
-              <span
-                className={`block text-[10px] font-medium uppercase tracking-[0.14em] ${
-                  scrolled ? 'text-slate-500' : 'text-slate-300'
-                }`}
-              >
-                Teleglobal Network
-              </span>
-            </div>
-          </a>
+           
 
           {/* Desktop Navigation (All 8 items cleanly aligned without wrapping) */}
           <nav className="hidden xl:flex items-center gap-5 2xl:gap-6">
