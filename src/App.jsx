@@ -832,6 +832,7 @@ export default function App() {
             src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
             alt="TGNE Solar Energy Installation"
             className="w-full h-full object-cover object-center animate-ken-burns"
+            />
         </div>
 
         {/* Hero Foreground Content */}
