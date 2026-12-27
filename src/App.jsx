@@ -821,7 +821,7 @@ export default function App() {
      {/* ================================================================== */}
       {/* 1. FULL-SCREEN CINEMATIC HERO BANNER                               */}
       {/* ================================================================== */}
-      <section
+     <section
         id="home"
         className="relative min-h-screen flex items-center overflow-hidden bg-[#0A1F44] pt-20 pb-16 sm:pt-24 sm:pb-20"
       >
@@ -835,68 +835,69 @@ export default function App() {
           {/* Subtle #0A1F44 gradient only where the text sits */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/55 to-transparent" />
           {/* Extra gentle top & mobile gradient so navbar and mobile text stay readable */}
-         {/* Hero Foreground Content */}
-       {/* Hero Foreground Content */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/60 via-transparent to-[#0A1F44]/75 sm:to-[#0A1F44]/40" />
+        </div>
+
+        {/* Hero Foreground Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-2xl">
             <RevealOnScroll>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
+                Powering Progress.
+                <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#0284C7] to-[#F59E0B]">
+                  Energising Tomorrow.
+                </span>
+              </h1>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
-              Powering Progress.
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#0284C7] to-[#F59E0B]">
-                Energising Tomorrow.
-              </span>
-            </h1>
+              <p className="text-lg sm:text-2xl font-medium text-slate-200 mb-3 sm:mb-4">
+                Your Trusted Partner for Solar Energy Solutions.
+              </p>
 
-            <p className="text-lg sm:text-2xl font-medium text-slate-200 mb-3 sm:mb-4">
-              Your Trusted Partner for Solar Energy Solutions.
-            </p>
+              <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 sm:mb-10">
+                From residential rooftops to commercial, industrial and utility-scale solar
+                projects, Teleglobal Network Enterprises delivers reliable solar solutions through
+                quality products, engineering expertise and professional project execution.
+              </p>
 
-            <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 sm:mb-10">
-              From residential rooftops to commercial, industrial and utility-scale solar
-              projects, Teleglobal Network Enterprises delivers reliable solar solutions through
-              quality products, engineering expertise and professional project execution.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-              <a
-                href="#solutions"
-                className="inline-flex items-center justify-center gap-2.5 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold px-7 py-3.5 sm:py-4 rounded-full shadow-xl shadow-[#0284C7]/30 transition-all hover:-translate-y-0.5 min-h-[48px]"
-              >
-                Explore Solar Solutions
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <button
-                onClick={() => setQuoteModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold px-7 py-3.5 sm:py-4 rounded-full transition-all min-h-[48px]"
-              >
-                Request a Quote
-              </button>
-            </div>
-
-            {/* Key Metrics Row */}
-            <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6 max-w-2xl">
-              <div>
-                <p className="font-display text-2xl sm:text-3xl font-bold text-white">Since 2015</p>
-                <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
-                  Engineering Heritage
-                </p>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                <a
+                  href="#solutions"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold px-7 py-3.5 sm:py-4 rounded-full shadow-xl shadow-[#0284C7]/30 transition-all hover:-translate-y-0.5 min-h-[48px]"
+                >
+                  Explore Solar Solutions
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={() => setQuoteModalOpen(true)}
+                  className="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold px-7 py-3.5 sm:py-4 rounded-full transition-all min-h-[48px]"
+                >
+                  Request a Quote
+                </button>
               </div>
-              <div>
-                <p className="font-display text-2xl sm:text-3xl font-bold text-[#38BDF8]">200+</p>
-                <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
-                  Clients via Partner Network
-                </p>
+
+              {/* Key Metrics Row */}
+              <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6 max-w-2xl">
+                <div>
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-white">Since 2015</p>
+                  <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
+                    Engineering Heritage
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#38BDF8]">200+</p>
+                  <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
+                    Clients via Partner Network
+                  </p>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#F59E0B]">kW to MW</p>
+                  <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
+                    Multi-Brand Execution
+                  </p>
+                </div>
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <p className="font-display text-2xl sm:text-3xl font-bold text-[#F59E0B]">kW to MW</p>
-                <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
-                  Multi-Brand Execution
-                </p>
-              </div>
-            </div>
-          </RevealOnScroll>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
