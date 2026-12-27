@@ -830,17 +830,15 @@ export default function App() {
           <img
             src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
             alt="TGNE Solar Energy Installation"
-            className="w-full h-full object-cover object-center animate-ken-burns"
+            className="w-full h-full object-cover object-[70%_20%] sm:object-[65%_center] md:object-center animate-ken-burns"
           />
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 w-full">
-          <RevealOnScroll className="max-w-3xl text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/95 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
-              Operating Since 2015 • Chennai, India
-            </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/55 to-transparent" />
+          {/* Extra gentle top & mobile gradient so navbar and mobile text stay readable */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F44]/60 via-transparent to-[#0A1F44]/75 sm:to-[#0A1F44]/40" />
+        </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
               Powering Progress.
