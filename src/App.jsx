@@ -674,7 +674,7 @@ export default function App() {
     e.preventDefault();
     // ------------------------------------------------------------------------
     // INTEGRATION POINT: Replace with real SMTP / Formspree / CRM API webhook
-    // Example: await fetch('https://your-api-endpoint.com/lead', { method: 'POST', body: JSON.stringify(formData) });
+    // Example: await fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
     // ------------------------------------------------------------------------
     setFormSubmitted(true);
     setTimeout(() => setFormSubmitted(false), 7000);
@@ -712,34 +712,33 @@ export default function App() {
       {/* ================================================================== */}
       {/* STICKY MINIMAL HEADER                                              */}
       {/* ================================================================== */}
-    <header
-  className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-    scrolled
-      ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
-      : 'bg-[#0A1F44]/85 backdrop-blur-md border-b border-white/10'
-  }`}
->
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm'
+            : 'bg-[#0A1F44]/90 backdrop-blur-md border-b border-white/10'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-          {/* Left: Logo Only (balanced height) */}
+          {/* Left: Logo Only (fixed — uses tgne.png inside balanced white box) */}
           <a href="#home" className="flex items-center shrink-0">
             <div className="bg-white px-2.5 py-1 rounded-lg shadow-sm flex items-center justify-center">
-              {/* Custom Background Image (No Gradient) */}
               <img
-                src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
-                alt="Teleglobal Network Enterprises Solar Project"
-                className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+                src={`${import.meta.env.BASE_URL}tgne.png`}
+                alt="TGNE Logo"
+                className="h-9 sm:h-10 w-auto object-contain"
+              />
             </div>
           </a>
 
           {/* Center: Cleanly Centered Desktop Navigation */}
-          <nav className="hidden lg:flex items-center justify-center gap-9 xl:gap-11 flex-1">
+          <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-10 flex-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 className={`text-sm font-medium whitespace-nowrap transition-colors hover:text-[#0284C7] ${
-                  scrolled ? 'text-slate-1000' : 'text-white/90'
+                  scrolled ? 'text-slate-700' : 'text-white/90'
                 }`}
               >
                 {link.label}
@@ -768,18 +767,38 @@ export default function App() {
             </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              scrolled ? 'text-[#0A1F44] hover:bg-slate-100' : 'text-white hover:bg-white/10'
-            }`}
-            aria-label="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
+          {/* Mobile Right: Call Icon + Get a Quote + Menu Toggle */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
+            <a
+              href="tel:+919500073302"
+              aria-label="Call +91 95000 73302"
+              className={`p-2 rounded-full border transition-colors ${
+                scrolled
+                  ? 'border-slate-200 text-[#0A1F44] hover:bg-slate-100'
+                  : 'border-white/25 text-white hover:bg-white/10'
+              }`}
+            >
+              <Phone className="w-4 h-4 text-[#0284C7]" />
+            </a>
 
+            <button
+              onClick={() => setQuoteModalOpen(true)}
+              className="bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold px-3.5 py-2 rounded-full whitespace-nowrap transition-all shadow-sm"
+            >
+              Get a Quote
+            </button>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`p-2 rounded-lg transition-colors ${
+                scrolled ? 'text-[#0A1F44] hover:bg-slate-100' : 'text-white hover:bg-white/10'
+              }`}
+              aria-label="Toggle Menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+         </div>
         {/* Mobile Slide-Down Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-t border-slate-200 shadow-xl px-4 py-5 space-y-2">
@@ -815,31 +834,39 @@ export default function App() {
           </div>
         )}
       </header>
-      
+
       {/* ================================================================== */}
       {/* 1. FULL-SCREEN CINEMATIC HERO BANNER                               */}
       {/* ================================================================== */}
-     {/* ================================================================== */}
-      {/* 1. FULL-SCREEN CINEMATIC HERO BANNER                               */}
-      {/* ================================================================== */}
-     <section
-  id="home"
-  className="relative min-h-screen w-full flex items-center overflow-hidden"
->
-  {/* Clean, Properly Fitted Hero Background (No Duplicate, No Excessive Zoom) */}
-  <div className="absolute inset-0 z-0">
-    <img
-      src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
-      alt="TGNE Solar Energy Installation"
-      className="w-full h-full object-cover object-top"
-    />
-  </div>
+      <section
+        id="home"
+        className="relative min-h-screen w-full flex items-center pt-24 pb-16 overflow-hidden bg-[#0A1F44]"
+      >
+        {/* Clean, Properly Fitted Hero Background (Different for Mobile & Desktop) */}
+        <div className="absolute inset-0 z-0">
+          {/* Desktop / Tablet Image (hidden on small mobile screens) */}
+          <img
+            src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
+            alt="TGNE Solar Energy Installation"
+            className="hidden sm:block w-full h-full object-cover object-top"
+          />
+
+          {/* Mobile Image (shown only on mobile screens) */}
+          <img
+            src={`${import.meta.env.BASE_URL}hero-bg-mobile.jpg`}
+            alt="TGNE Solar Energy Installation Mobile"
+            className="block sm:hidden w-full h-full object-cover object-center"
+          />
+
+          {/* Subtle fade behind text for readability */}
+          <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0A1F44]/85 via-[#0A1F44]/40 to-transparent" />
+        </div>
 
         {/* Hero Foreground Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-2xl">
             <RevealOnScroll>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
+             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
                 Powering Progress.
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#0284C7] to-[#F59E0B]">
@@ -851,7 +878,7 @@ export default function App() {
                 Your Trusted Partner for Solar Energy Solutions.
               </p>
 
-              <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 sm:mb-10">
+              <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-2xl mb-8 sm:mb-10">
                 From residential rooftops to commercial, industrial and utility-scale solar
                 projects, Teleglobal Network Enterprises delivers reliable solar solutions through
                 quality products, engineering expertise and professional project execution.
@@ -874,22 +901,22 @@ export default function App() {
               </div>
 
               {/* Key Metrics Row */}
-              <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6 max-w-2xl">
+              <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/20 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6 max-w-2xl">
                 <div>
                   <p className="font-display text-2xl sm:text-3xl font-bold text-white">Since 2015</p>
-                  <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
+                  <p className="text-[11px] sm:text-xs text-slate-200 uppercase tracking-wider mt-1">
                     Engineering Heritage
                   </p>
                 </div>
                 <div>
                   <p className="font-display text-2xl sm:text-3xl font-bold text-[#38BDF8]">200+</p>
-                  <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
+                  <p className="text-[11px] sm:text-xs text-slate-200 uppercase tracking-wider mt-1">
                     Clients via Partner Network
                   </p>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
                   <p className="font-display text-2xl sm:text-3xl font-bold text-[#F59E0B]">kW to MW</p>
-                  <p className="text-[11px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">
+                  <p className="text-[11px] sm:text-xs text-slate-200 uppercase tracking-wider mt-1">
                     Multi-Brand Execution
                   </p>
                 </div>
