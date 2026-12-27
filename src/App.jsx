@@ -716,29 +716,28 @@ export default function App() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
-            : 'bg-gradient-to-b from-[#0A1F44]/90 to-transparent'
+            : 'bg-gradient-to-b from-[#0A1F44]/95 to-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-          {/* Logo Only */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+          {/* Left: Logo Only (balanced height) */}
           <a href="#home" className="flex items-center shrink-0">
-            <div className="bg-white p-1.5 rounded-xl shadow-sm flex items-center justify-center">
+            <div className="bg-white px-2.5 py-1 rounded-lg shadow-sm flex items-center justify-center">
               <img
                 src={`${import.meta.env.BASE_URL}tgne.png`}
                 alt="TGNE Logo"
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             </div>
           </a>
-           
 
-          {/* Desktop Navigation (All 8 items cleanly aligned without wrapping) */}
-          <nav className="hidden xl:flex items-center gap-5 2xl:gap-6">
+          {/* Center: Cleanly Centered Desktop Navigation */}
+          <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 flex-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className={`text-[13px] font-medium whitespace-nowrap transition-colors hover:text-[#0284C7] ${
+                className={`text-sm font-medium whitespace-nowrap transition-colors hover:text-[#0284C7] ${
                   scrolled ? 'text-slate-700' : 'text-white/90'
                 }`}
               >
@@ -747,22 +746,21 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Right CTAs */}
-          <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+          {/* Right: Phone + CTA */}
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
             <a
-              href={`tel:${CONTACT_INFO.phonePrimary.replace(/\s+/g, '')}`}
-              className={`inline-flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg whitespace-nowrap transition-colors ${
-                scrolled
-                  ? 'text-[#0A1F44] hover:bg-slate-100'
-                  : 'text-white/90 hover:bg-white/10'
+              href="tel:+919500073302"
+              className={`flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                scrolled ? 'text-[#0A1F44] hover:text-[#0284C7]' : 'text-white hover:text-sky-300'
               }`}
             >
               <Phone className="w-4 h-4 text-[#0284C7]" />
-              <span className="hidden lg:inline">{CONTACT_INFO.phonePrimary}</span>
+              +91 95000 73302
             </a>
+
             <button
               onClick={() => setQuoteModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-[#0284C7]/25 transition-all whitespace-nowrap"
+              className="bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold px-5 py-2.5 rounded-full whitespace-nowrap transition-all shadow-sm flex items-center gap-1.5"
             >
               Get a Quote
               <ArrowRight className="w-4 h-4" />
@@ -772,65 +770,51 @@ export default function App() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className={`xl:hidden p-2.5 rounded-xl transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${
+            className={`lg:hidden p-2 rounded-lg transition-colors ${
               scrolled ? 'text-[#0A1F44] hover:bg-slate-100' : 'text-white hover:bg-white/10'
             }`}
+            aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Slide-Down Drawer Menu */}
-        <div
-          className={`xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            mobileMenuOpen ? 'max-h-[85vh] opacity-100' : 'max-h-0 opacity-0'
-          }`}
-        >
-          <div className="bg-white border-b border-slate-200 shadow-2xl px-4 sm:px-6 pt-3 pb-6 mt-2 space-y-1 max-h-[80vh] overflow-y-auto">
+        {/* Mobile Slide-Down Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-t border-slate-200 shadow-xl px-4 py-5 space-y-2">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between py-3 px-4 rounded-xl text-sm font-semibold text-[#0A1F44] hover:bg-slate-50 hover:text-[#0284C7] transition-colors min-h-[44px]"
+                className="flex items-center min-h-[44px] px-3 rounded-lg text-base font-medium text-[#0A1F44] hover:bg-slate-50 hover:text-[#0284C7]"
               >
-                <span>{link.label}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                {link.label}
               </a>
             ))}
-            <div className="pt-4 mt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
               <a
-                href={`tel:${CONTACT_INFO.phonePrimary.replace(/\s+/g, '')}`}
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-slate-200 text-sm font-semibold text-[#0A1F44] min-h-[44px]"
+                href="tel:+919500073302"
+                className="flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-slate-200 text-sm font-semibold text-[#0A1F44]"
               >
                 <Phone className="w-4 h-4 text-[#0284C7]" />
-                Call Now
-              </a>
-              <a
-                href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hello%20TGNE%20Team%2C%20I%20would%20like%20to%20enquire%20about%20a%20solar%20energy%20solution.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#16A34A] text-white text-sm font-semibold min-h-[44px]"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                +91 95000 73302
               </a>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setQuoteModalOpen(true);
                 }}
-                className="sm:col-span-2 flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#0284C7] text-white text-sm font-semibold min-h-[44px] shadow-md"
+                className="flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[#0284C7] text-white text-sm font-semibold"
               >
-                Get a Free Quote
+                Get a Quote
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-        </div>
+        )}
       </header>
-
+      
       {/* ================================================================== */}
       {/* 1. FULL-SCREEN CINEMATIC HERO BANNER                               */}
       {/* ================================================================== */}
